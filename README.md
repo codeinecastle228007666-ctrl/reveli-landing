@@ -3,18 +3,15 @@
 Статическая страница для `t.me/Reveli_bot`: что делает приложение, возможности, цены и FAQ.
 Без сборки и зависимостей — `index.html`, `styles.css`, `fonts.css`, `main.js`, шрифты и ассеты.
 
-## Отдельный репозиторий
+## Репозиторий
 
-Эта папка — самостоятельный git-репозиторий (`main`, первый коммит уже есть), он не
-связан с репозиторием приложения `skin_ritual`. Чтобы выложить его на GitHub:
+Отдельный от приложения репозиторий:
+**https://github.com/codeinecastle228007666-ctrl/reveli-landing** (private, ветка `main`).
+Remote `origin` уже настроен, деплой идёт из корня этого репозитория.
 
-1. GitHub → **New repository** → имя, например `reveli-landing` → **Create repository**.
-2. В этой папке:
-   ```bash
-   git remote add origin https://github.com/<user>/reveli-landing.git
-   git push -u origin main
-   ```
-3. Render → **New** → **Static Site** → подключить этот репозиторий.
+```bash
+git push origin main
+```
 
 ## Локальный просмотр
 
