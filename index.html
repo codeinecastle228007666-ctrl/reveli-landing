@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reveli — AI-анализ кожи и уход в Telegram</title>
+  <meta name="description" content="Загрузите фото и получите AI-анализ кожи: тип, проблемы, персональный уход и рутину. Бесплатные анализы, уровни и рулетка призов — в Telegram." />
+  <meta name="keywords" content="анализ кожи, тип кожи, уход за кожей, AI-косметолог, Telegram Mini App, рутина ухода, уход за лицом" />
+  <meta name="author" content="Reveli" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#eef6fd" />
+  <link rel="canonical" href="https://reveli-landing.onrender.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Reveli" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Reveli — AI-анализ кожи в Telegram" />
+  <meta property="og:description" content="Тип кожи, проблемы, уход и ежедневная рутина по одной фотографии. Уровни, серия и рулетка призов — бесплатно в Telegram." />
+  <meta property="og:url" content="https://reveli-landing.onrender.com/" />
+  <meta property="og:image" content="https://reveli-landing.onrender.com/og-image.png" />
+  <meta property="og:image:width" content="1392" />
+  <meta property="og:image:height" content="752" />
+  <meta property="og:image:alt" content="Reveli — зимний градиент с гирляндой" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reveli — AI-анализ кожи в Telegram" />
+  <meta name="twitter:description" content="AI-разбор кожи по фото, рутина и прогресс в Telegram Mini App." />
+  <meta name="twitter:image" content="https://reveli-landing.onrender.com/og-image.png" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://reveli-landing.onrender.com/#website",
+        "name": "Reveli",
+        "url": "https://reveli-landing.onrender.com/",
+        "inLanguage": "ru-RU"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Reveli",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Telegram",
+        "inLanguage": "ru-RU",
+        "description": "Telegram Mini App для AI-анализа кожи: тип кожи, видимые проблемы, персональные рекомендации и ежедневная рутина ухода.",
+        "url": "https://t.me/Reveli_bot",
+        "installUrl": "https://t.me/Reveli_bot",
+        "offers": {
+          "@type": "Offer",
+          "price": "50",
+          "priceCurrency": "RUB",
+          "description": "Один AI-анализ кожи"
+        },
+        "featureList": [
+          "AI-анализ кожи по фото",
+          "Персональная рутина ухода",
+          "Сравнение анализов «до/после»",
+          "AI-косметолог в чате",
+          "Инвентарь средств с разбором состава",
+          "Уровни, серия и достижения",
+          "Рулетка призов и недельный рейтинг"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://reveli-landing.onrender.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Reveli — это медицинский сервис?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Reveli — AI-помощник по уходу за кожей. Он не ставит диагнозы и не назначает лечение: при проблемах с кожей обратитесь к врачу."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли что-то устанавливать?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Reveli работает как Telegram Mini App и открывается кнопкой внутри бота @Reveli_bot — на телефоне или в десктопном Telegram."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что если закончатся анализы?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Купите пакет анализов в магазине внутри приложения или получите бесплатные за уровни, приглашённых друзей и рулетку призов. Купленные анализы не сгорают."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Насколько точен анализ по фото?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Модель определяет тип кожи и видимые особенности по снимку и собирает рекомендации. Результат зависит от качества фото и освещения — это ориентир, а не диагноз."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="logo" href="./" aria-label="Reveli — на главную">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/>
+          <circle cx="12" cy="12" r="2.1"/>
+        </svg>
+        <span>Reveli</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#how">Как это работает</a>
+        <a href="#pricing">Цены</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="hdr-actions">
+        <details class="menu">
+          <summary>Меню</summary>
+          <div class="menu-panel">
+            <a href="#features">Возможности</a>
+            <a href="#how">Как это работает</a>
+            <a href="#progress">Прогресс</a>
+            <a href="#pricing">Цены</a>
+            <a href="#faq">Вопросы</a>
+          </div>
+        </details>
+        <a class="btn btn-primary btn-sm" href="https://t.me/Reveli_bot" rel="noopener">Открыть в Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="garland" aria-hidden="true">
+          <svg viewBox="0 0 1200 58" preserveAspectRatio="xMidYMid meet">
+            <path class="garland-path" d="M-8 14 Q 92 56 192 18 Q 292 56 392 14 Q 492 56 592 18 Q 692 56 792 14 Q 892 56 992 18 Q 1092 56 1192 14 Q 1208 10 1216 14" fill="none" stroke="var(--wire)" stroke-width="1.4"/>
+          </svg>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">Telegram Mini App · без установки</p>
+            <h1>AI-анализ кожи<br /><span>по одной фотографии</span></h1>
+            <p class="lede">
+              Reveli определяет тип кожи, видимые особенности и собирает персональный уход.
+              Дальше — рутина, серия и сравнение «до/после», чтобы результат было видно.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://t.me/Reveli_bot" rel="noopener">Открыть в Telegram</a>
+              <a class="btn btn-outline" href="#how">Как это работает</a>
+            </div>
+            <dl class="facts">
+              <div><dt>≈ 30 секунд</dt><dd>на один анализ</dd></div>
+              <div><dt>3 анализа</dt><dd>бесплатно на старте</dd></div>
+              <div><dt>0 рекламы</dt><dd>и навязчивых пушей</dd></div>
+            </dl>
+          </div>
+
+          <aside class="device" aria-hidden="true">
+            <div class="device-top">
+              <span>Reveli</span>
+              <span>4 уровень</span>
+            </div>
+            <div class="device-body">
+              <div class="who">
+                <span class="avatar"></span>
+                <div class="who-text">
+                  <strong>Ты</strong>
+                  <small>120 / 180 XP</small>
+                </div>
+                <span class="tag">Комбинированная</span>
+              </div>
+              <div class="xp"><span></span></div>
+
+              <div class="balance">
+                <div>
+                  <small>Осталось анализов</small>
+                  <strong>3</strong>
+                </div>
+                <span class="mini-btn">Сделать анализ</span>
+              </div>
+
+              <ul class="device-list">
+                <li><span>Серия</span><strong>5 дней</strong></li>
+                <li><span>Крутки рулетки</span><strong>2</strong></li>
+                <li><span>Последний анализ</span><strong>5 дней назад</strong></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Возможности</p>
+            <h2>Всё о коже — в одном приложении</h2>
+          </div>
+          <p class="sec-lead">Разбор по фото, уход и прогресс, который видно. Без таблиц, заметок и десяти приложений в телефоне.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <svg class="icon"><use href="#i-camera"/></svg>
+            <div><h3>AI-анализ по фото</h3><p>Тип кожи, видимые особенности, рекомендации, рутина и подбор средств — по одному снимку.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-compare"/></svg>
+            <div><h3>Сравнение «до/после»</h3><p>Два анализа рядом: видно, как кожа отвечает на уход, а не «кажется, что стало лучше».</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-chat"/></svg>
+            <div><h3>AI-косметолог в чате</h3><p>Составы, сочетания и порядок нанесения. Первые 3 вопроса — бесплатно.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-leaf"/></svg>
+            <div><h3>Инвентарь средств</h3><p>Косметика по ссылке, фото состава или вручную: AI разберёт ингредиенты и совместимость с типом кожи.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-flame"/></svg>
+            <div><h3>Серия без срывов</h3><p>Окно 7 дней и 3 дня льготного периода, напоминания, чтобы не потерять серию.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-trophy"/></svg>
+            <div><h3>20 уровней</h3><p>XP за анализы, чат, рутину, покупки и друзей. Каждые 2 уровня — награда; рамки и бейджи растут с уровнем.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-dice"/></svg>
+            <div><h3>Рулетка призов</h3><p>11 призов с равными шансами: анализы, вопросы косметологу, XP, заморозки серии и скидки.</p></div>
+          </article>
+          <article class="feature">
+            <svg class="icon"><use href="#i-chart"/></svg>
+            <div><h3>Рейтинг недели</h3><p>Очки за активность текущей недели. Топ-3 получает бонусные анализы, регулярность — XP.</p></div>
+          </article>
+        </div>
+
+        <p class="note">
+          Приглашения: за первый анализ друга — +2 анализа и +15 XP вам, +1 анализ и +7 XP другу.
+          Ступени 3 / 10 / 25 приглашённых открывают новые награды.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Как это работает</p>
+            <h2>Три шага — и у вас есть план</h2>
+          </div>
+          <p class="sec-lead">Ничего не нужно устанавливать: приложение живёт внутри Telegram и открывается один раз.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Сфотографируйте лицо</h3>
+            <p>Обычный свет, без фильтров и макияжа — так проще разобрать тип кожи и особенности.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Получите AI-разбор</h3>
+            <p>Тип кожи, что видно на снимке и что с этим делать: уход, порядок нанесения, подбор средств.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Держите ритм</h3>
+            <p>Следуйте рутине и делайте анализы регулярно: серия, уровни и «до/после» покажут динамику.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="progress">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Прогресс</p>
+            <h2>Уход, за который хочется возвращаться</h2>
+          </div>
+          <p class="sec-lead">Аккуратная геймификация: награды за регулярность, а не за бесконечные покупки.</p>
+        </div>
+
+        <dl class="stats">
+          <div><dt>20</dt><dd>уровней, награда каждые 2</dd></div>
+          <div><dt>7 дней</dt><dd>серия с 3 днями запаса</dd></div>
+          <div><dt>9</dt><dd>достижений с автопроверкой</dd></div>
+          <div><dt>11</dt><dd>призов в рулетке, шансы равные</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Цены</p>
+            <h2>Платите за анализы, а не за подписку</h2>
+          </div>
+          <p class="sec-lead">Картой, через СБП или Telegram Stars. Купленные анализы не сгорают, автосписаний нет.</p>
+        </div>
+
+        <ul class="tiers" role="list">
+          <li class="tier">
+            <div class="tier-text">
+              <h3>1 анализ</h3>
+              <p>Разовый разбор — посмотреть формат и результат.</p>
+            </div>
+            <p class="tier-money"><strong>50 ₽</strong><span>или 30 ⭐</span></p>
+          </li>
+
+          <li class="tier tier-hot">
+            <div class="tier-text">
+              <h3>5 анализов <span class="badge">выгода 30 %</span></h3>
+              <p>35 ₽ за анализ — хватит на месяц регулярных замеров.</p>
+            </div>
+            <p class="tier-money"><strong>175 ₽</strong><span>или 100 ⭐</span></p>
+          </li>
+
+          <li class="tier">
+            <div class="tier-text">
+              <h3>Безлимит на месяц</h3>
+              <p>Анализы без ограничений на 30 дней — примерно 17 ₽ в день.</p>
+            </div>
+            <p class="tier-money"><strong>500 ₽</strong><span>или 300 ⭐</span></p>
+          </li>
+
+          <li class="tier">
+            <div class="tier-text">
+              <h3>10 вопросов косметологу</h3>
+              <p>Пакет вопросов в чат: составы, сочетания, порядок нанесения.</p>
+            </div>
+            <p class="tier-money"><strong>99 ₽</strong><span>или 100 ⭐</span></p>
+          </li>
+        </ul>
+
+        <p class="note">
+          3 первых вопроса AI-косметологу — бесплатно. Дополнительное вращение рулетки — 25 ₽ или 15 ⭐.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap wrap-narrow">
+        <p class="kicker">Вопросы</p>
+        <h2>Коротко о важном</h2>
+
+        <div class="faq">
+          <details>
+            <summary>Reveli — это медицинский сервис?</summary>
+            <p>Нет. Reveli — AI-помощник по уходу за кожей. Он не ставит диагнозы и не назначает лечение: при проблемах с кожей обратитесь к врачу.</p>
+          </details>
+          <details>
+            <summary>Нужно ли что-то устанавливать?</summary>
+            <p>Нет. Reveli работает как Telegram Mini App и открывается кнопкой внутри бота <a href="https://t.me/Reveli_bot" rel="noopener">@Reveli_bot</a> — на телефоне или в десктопном Telegram.</p>
+          </details>
+          <details>
+            <summary>Что если анализы закончатся?</summary>
+            <p>Купите пакет в магазине внутри приложения или получите бесплатные за уровни, приглашённых друзей и рулетку призов. Купленные анализы не сгорают.</p>
+          </details>
+          <details>
+            <summary>Насколько точен анализ по фото?</summary>
+            <p>Модель определяет тип кожи и видимые особенности по снимку и собирает рекомендации. Результат зависит от качества фото и освещения — это ориентир, а не диагноз.</p>
+          </details>
+          <details>
+            <summary>Что происходит с моими фото?</summary>
+            <p>Фото используются для анализа и истории вашего профиля. Подробности — в <a href="https://reveli.vercel.app/privacy" rel="noopener">политике конфиденциальности</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap band-in">
+        <div>
+          <p class="kicker kicker-light">Первый анализ — бесплатно</p>
+          <h2>Откройте @Reveli_bot и сфотографируйте лицо</h2>
+          <p>Разбор кожи с планом ухода займёт около минуты. Дальше — серия, уровни и сравнение «до/после».</p>
+        </div>
+        <a class="btn btn-light" href="https://t.me/Reveli_bot" rel="noopener">Открыть в Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-grid">
+      <div class="ftr-brand">
+        <a class="logo" href="./">
+          <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/>
+            <circle cx="12" cy="12" r="2.1"/>
+          </svg>
+          <span>Reveli</span>
+        </a>
+        <p>AI-анализ кожи, персональный уход и прогресс — в Telegram Mini App.</p>
+      </div>
+      <nav class="ftr-col" aria-label="Приложение">
+        <h3>Приложение</h3>
+        <a href="https://t.me/Reveli_bot" rel="noopener">Открыть в Telegram</a>
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Цены</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <nav class="ftr-col" aria-label="Документы">
+        <h3>Документы</h3>
+        <a href="https://reveli.vercel.app/privacy" rel="noopener">Политика конфиденциальности</a>
+        <a href="https://reveli.vercel.app/terms" rel="noopener">Пользовательское соглашение</a>
+        <a href="https://t.me/Reveli_bot" rel="noopener">Поддержка @Reveli_bot</a>
+      </nav>
+    </div>
+    <div class="wrap ftr-bottom">
+      <p>© <span id="year">2026</span> Reveli. Не медицинский сервис: анализ и рекомендации носят информационный характер.</p>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5h3l1.6-2.3h7.8l1.6 2.3h3v10h-17z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 8h13l-2.5-2.5M20 16H7l2.5 2.5"/><path d="M4 8v4M20 16v-4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L4 20z"/><path d="M8.5 10.5h7M8.5 13h5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19.5 4.5C10 4.5 5 8.5 5 15.5c0 2 .6 3.4 1.2 4M19.5 4.5c0 9-3.8 13.5-11 13.5"/><path d="M7.5 17.5c2.5-3.5 4.5-5.6 7.5-7"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.5c3.2 3.8 5.8 6.2 5.8 10.1A5.8 5.8 0 0 1 12 19.5a5.8 5.8 0 0 1-5.8-5.9c0-2 .9-3.6 2.4-5.4"/><path d="M12 20c-1.7 0-3-1.3-3-2.9 0-1.9 2-3 3-4.6 1 1.6 3 2.7 3 4.6 0 1.6-1.3 2.9-3 2.9z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5v2a3 3 0 0 0 3 3M16 5.5h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M9 20h6"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.2" class="dot"/><circle cx="12" cy="7.6" r="1.2" class="dot"/><circle cx="12" cy="16.4" r="1.2" class="dot"/><circle cx="7.6" cy="12" r="1.2" class="dot"/><circle cx="16.4" cy="12" r="1.2" class="dot"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V6M4 20h16"/><path d="M8 17v-4M12.5 17V9M17 17v-6.5"/></symbol>
+  </svg>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
