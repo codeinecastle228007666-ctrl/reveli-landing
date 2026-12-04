@@ -1,93 +1,106 @@
-/**
- * Лендинг Reveli. Прогрессивное улучшение: без JS страница читается
- * полностью, с JS включаются гирлянда, появление блоков, тень шапки и
- * нижняя кнопка на телефоне.
- */
 (function () {
-  document.documentElement.classList.remove("no-js");
-  document.documentElement.classList.add("js");
+  var doc = document;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ── гирлянда 1:1 с приложением ───────────────────────── */
-  (function garland() {
-    var path = document.querySelector(".garland-path");
-    if (!path || !path.getTotalLength) return;
+  /* бегущая строка: дублируем текст, чтобы петля была без разрыва */
+  var mq = doc.getElementById('mq');
+  if (mq) mq.innerHTML += mq.innerHTML;
 
-    var colors = ["#ff8aa0", "#ffd36e", "#7fd6ff", "#9be39b"];
-    var count = 32;
-    var total = path.getTotalLength();
-    if (!total) return;
+  /* появление секций при прокрутке */
+  var revealItems = doc.querySelectorAll('.rv, #line');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('on');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    revealItems.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealItems.forEach(function (el) { el.classList.add('on'); });
+  }
 
-    var svgNS = "http://www.w3.org/2000/svg";
-    var svg = path.ownerSVGElement;
+  /* без JS контент виден, с JS — только после инициализации */
+  doc.documentElement.classList.remove('no-js');
+  doc.body.classList.add('on');
 
-    for (var i = 0; i <= count; i++) {
-      var point = path.getPointAtLength((total * i) / count);
-      var color = colors[i % colors.length];
-      var bulb = document.createElementNS(svgNS, "circle");
-      bulb.setAttribute("cx", point.x.toFixed(2));
-      bulb.setAttribute("cy", (point.y + 5).toFixed(2));
-      bulb.setAttribute("r", "4.4");
-      bulb.setAttribute("fill", color);
-      bulb.setAttribute("class", "bulb");
-      bulb.style.filter = "drop-shadow(0 0 6px " + color + ")";
-      bulb.style.animationDelay = (i * 0.19).toFixed(2) + "s";
-      svg.appendChild(bulb);
+  /* счётчики в блоке «Прогресс» */
+  var counters = doc.querySelectorAll('[data-n]');
+  if ('IntersectionObserver' in window && counters.length) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        var el = entry.target;
+        var target = Number(el.dataset.n) || 0;
+        if (reduced.matches) {
+          el.textContent = target;
+          return;
+        }
+        var step = 0;
+        var timer = setInterval(function () {
+          step += 1;
+          el.textContent = Math.round(target * step / 30);
+          if (step >= 30) clearInterval(timer);
+        }, 40);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countObserver.observe(el); });
+  }
+
+  /* полоса прокрутки, тень шапки, параллакс блобов */
+  var bar = doc.getElementById('bar');
+  var nav = doc.getElementById('nav');
+  var blobs = doc.querySelectorAll('.blob');
+  var last = 0;
+
+  function onScroll() {
+    var y = window.scrollY;
+    var max = doc.documentElement.scrollHeight - window.innerHeight;
+
+    if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (nav) nav.classList.toggle('s', y > 20);
+    blobs.forEach(function (blob) {
+      blob.style.transform = 'translateY(' + y * Number(blob.dataset.sp || 0) + 'px)';
+    });
+
+    if (Math.abs(y - last) > 380) {
+      last = y;
+      petal();
     }
-  })();
+  }
 
-  /* ── тень шапки после первого экрана ────────────────────── */
-  (function header() {
-    var hdr = document.querySelector(".hdr");
-    if (!hdr) return;
-    var onScroll = function () {
-      hdr.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  })();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* ── нижняя кнопка на телефоне ──────────────────────────── */
-  (function dock() {
-    var dock = document.getElementById("dock");
-    var hero = document.querySelector(".hero");
-    var footer = document.querySelector(".ftr");
-    if (!dock || !hero || !footer) return;
+  function petal() {
+    if (reduced.matches) return;
+    var petal = doc.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = ['🌸', '✦', '♡'][Math.floor(Math.random() * 3)];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.setProperty('--x', Math.random() * 160 - 80 + 'px');
+    petal.style.animationDuration = 5 + Math.random() * 4 + 's';
+    petal.style.color = '#e8407a';
+    doc.body.appendChild(petal);
+    setTimeout(function () { petal.remove(); }, 9500);
+  }
 
-    // Без rAF: две rect-чтеня в passive-обработчике дёшевы, а rAF в
-    // фоновой вкладке не тикает — кнопка не проснулась бы, когда
-    // пользователь вернулся на вкладку через скролл.
-    var sync = function () {
-      var pastHero = hero.getBoundingClientRect().bottom < 0;
-      var atFooter = footer.getBoundingClientRect().top < window.innerHeight;
-      dock.classList.toggle("is-visible", pastHero && !atFooter);
-    };
-
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    sync();
-  })();
-
-  /* ── меню: закрыть по Esc и после перехода ──────────────── */
-  (function menu() {
-    var menu = document.querySelector(".menu");
-    if (!menu) return;
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary").focus();
-      }
+  /* наклон макета телефона — только там, где есть мышь */
+  var phone = doc.getElementById('phone');
+  var hero = doc.querySelector('.hero');
+  if (phone && hero && matchMedia('(hover: hover)').matches && !reduced.matches) {
+    hero.addEventListener('mousemove', function (event) {
+      var rect = phone.getBoundingClientRect();
+      var x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+      var y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+      phone.style.transform =
+        'perspective(800px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg)';
     });
 
-    menu.addEventListener("click", function (event) {
-      if (event.target.closest("a")) menu.open = false;
+    hero.addEventListener('mouseleave', function () {
+      phone.style.transform = '';
     });
-
-    document.addEventListener("click", function (event) {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
-    });
-  })();
-
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  }
 })();

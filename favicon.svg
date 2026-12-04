@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Reveli">
-  <rect width="64" height="64" rx="16" fill="#5f9fd8"/>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8407a"/>
+      <stop offset="1" stop-color="#ff8fb3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#pink)"/>
   <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
     <path d="M32 10v44M13 21l38 22M51 21 13 43"/>
   </g>
