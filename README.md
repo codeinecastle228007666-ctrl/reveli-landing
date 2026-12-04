@@ -6,7 +6,7 @@
 ## Репозиторий
 
 Отдельный от приложения репозиторий:
-**https://github.com/codeinecastle228007666-ctrl/reveli-landing** (private, ветка `main`).
+**https://github.com/codeinecastle228007666-ctrl/reveli-landing** (public, ветка `main`).
 Remote `origin` уже настроен, деплой идёт из корня этого репозитория.
 
 ```bash
