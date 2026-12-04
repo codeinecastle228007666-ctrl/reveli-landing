@@ -24,6 +24,10 @@ python -m http.server 8791 --bind 127.0.0.1
 
 ## Деплой на Render
 
+0. Render должен быть подключён к тому же GitHub-аккаунту, что владеет репозиторием —
+   **`codeinecastle228007666-ctrl` (lain)** (`codeinecastle228007666@gmail.com`).
+   Если подключён другой аккаунт, Render не увидит приватный репозиторий и покажет
+   «чужой» список. В Render: **Account Settings → GitHub → Disconnect / Connect**.
 1. Запушьте папку `landing/` в отдельный репозиторий.
 2. Render → **New** → **Blueprint** → выбрать `render.yaml` из репозитория
    (там уже `runtime: static`, `staticPublishPath: ./` и заголовки кэша).
@@ -31,6 +35,16 @@ python -m http.server 8791 --bind 127.0.0.1
 3. **Перед деплоем:** замените `https://reveli-landing.onrender.com` на фактический
    адрес в `index.html` (`canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD),
    `sitemap.xml` и `robots.txt`.
+
+## Git-идентичность
+
+Локальные креды и коммиты приведены к одному аккаунту:
+
+```bash
+git config --global user.name "Reveli Dev"
+git config --global user.email "codeinecastle228007666@gmail.com"
+gh auth status   # codeinecastle228007666-ctrl
+```
 
 ## Кэш статики
 
