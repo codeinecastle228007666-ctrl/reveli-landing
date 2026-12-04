@@ -834,6 +834,11 @@ h3 {
   padding-top: 3px;
 }
 
+.reasons h3,
+.reasons p {
+  grid-column: 2;
+}
+
 .reasons h3 {
   margin-bottom: 3px;
 }
